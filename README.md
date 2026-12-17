@@ -1,17 +1,17 @@
-# 🛡️ VIGIL — Real-Time Credit Card Fraud Detection & Streaming ML Engine
+# VIGIL | Streaming fraud detection and ML evaluation
 
-[![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)](https://python.org)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.110-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
-[![LightGBM](https://img.shields.io/badge/LightGBM-4.3-brightgreen)](https://lightgbm.readthedocs.io)
-[![PyG](https://img.shields.io/badge/PyTorch_Geometric-2.5-EE4C2C?logo=pytorch&logoColor=white)](https://pyg.org)
-[![Latency](https://img.shields.io/badge/Latency_P50-7.98ms-blueviolet)](#streaming-benchmark)
-[![PR-AUC](https://img.shields.io/badge/PR--AUC-0.9666-success)](#key-results)
-[![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-HuggingFace%20Spaces-orange?logo=huggingface&logoColor=white)](https://huggingface.co/spaces/fikri0o0/fraud-detection)
+A production-shaped machine learning research system for transaction fraud scoring. VIGIL combines time-aware online features, cost-sensitive LightGBM, model explainability and replay-based performance evaluation.
 
-> **VIGIL** (**V**elocity-aware **I**nference & **G**uardian for **I**mbalanced **L**earning) is a production-shaped real-time fraud scoring engine. It features an incremental online feature store, cost-sensitive gradient boosting, multi-paradigm benchmarking (GBDT vs. Graph Neural Networks vs. Autoencoders), SHAP adverse-action factor attribution, and label-free concept-drift monitoring.
+[Portfolio simulator](https://thevigil.vercel.app) · [Saved test metrics](models/model_meta.json) · [Streaming benchmark](models/stream_benchmark.json) · [Tests](tests/)
 
-**[🚀 Try the Live Interactive Demo on Hugging Face Spaces →](https://huggingface.co/spaces/fikri0o0/fraud-detection)**
+## Project highlights
+
+- **ML engineering:** Incremental feature calculation, temporal splits, class-imbalance experiments, LightGBM and FastAPI.
+- **Data analytics:** Threshold selection, cost evaluation, SHAP attribution, drift monitoring and comparative experiments.
+- **Recorded holdout benchmark:** PR-AUC **0.9666** on 555,719 held-out transactions; **98.04% recall** at the top 1% alert budget.
+- **Replay performance:** 7.98 ms p50 and 12.45 ms p95 latency across a 20,000-transaction replay.
+
+> **Scope:** The figures above are recorded project benchmarks using the documented transaction datasets and replay setup, not independently reproduced here or evidence of a deployed production banking system.
 
 ---
 
@@ -109,7 +109,7 @@ Batch feature engineering ([src/features.py](src/features.py)) and the increment
 ## 📊 Key Results & Empirical Benchmarks
 
 ### 1. Production Model Performance (LightGBM on Held-Out Test Split)
-Evaluated across **555,719 real-time test transactions** spanning the final 6 months of the dataset (2,145 positive fraud cases):
+Evaluated across **555,719 held-out test transactions** spanning the final 6 months of the dataset (2,145 positive fraud cases):
 
 | Metric | Recorded Value | Production Significance |
 | :--- | :---: | :--- |
